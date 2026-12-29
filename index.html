@@ -106,6 +106,10 @@ section>:not(h2){grid-column:2}
 .win2 .go2{display:flex;justify-content:space-between;margin:6px 14px 14px;padding:13px 18px;border-radius:12px;background:#ffb454;color:#140d33;font-weight:600}
 .win2:hover .go2 span{transform:translateX(6px)}.win2 .go2 span{transition:transform .25s}
 #pr article,#pr article:nth-child(n){position:static!important}
+#pr{overflow-x:clip}
+#pr article.rv{opacity:0;transform:translateX(-90px) scale(.94);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+#pr article.rv:nth-child(even){transform:translateX(90px) scale(.94)}
+#pr article.rv.on{opacity:1;transform:none}
 </style></head><body>
 <header><nav class="wrap"><b>Mohamed Shaheem KP</b><div id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div><button id="theme" aria-label="Switch light or dark theme"></button><button id="menu" aria-expanded="false">Menu</button></nav></header>
 <main class="wrap">
