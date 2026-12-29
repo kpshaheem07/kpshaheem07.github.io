@@ -82,6 +82,29 @@ section>:not(h2){grid-column:2}
 #pr ul{list-style:none;padding:0;margin:20px 0}#pr li{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 #pr .tag{color:inherit;border:1.5px solid currentColor;border-radius:30px;padding:3px 12px;margin:0 8px 8px 0}
 @media(min-width:801px) and (min-height:700px){#pr article{position:sticky;top:calc(84px + env(safe-area-inset-top,0px))}#pr article:nth-child(2){top:calc(104px + env(safe-area-inset-top,0px))}#pr article:nth-child(n+3){top:calc(124px + env(safe-area-inset-top,0px))}}
+</style><style>
+#bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;background:var(--v);transform-origin:left;transform:scaleX(0);z-index:20}
+.demo{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:13px 24px;border-radius:40px;background:#1c1242;color:#fff;font-weight:600;transition:transform .2s}
+.demo:hover{transform:translateY(-3px) scale(1.03)}
+.demo i{width:10px;height:10px;border-radius:50%;background:#4ade80;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #4ade8099}100%{box-shadow:0 0 0 12px #4ade8000}}
+.bars{display:flex;align-items:flex-end;gap:8px;height:70px;margin-top:22px}
+.bars b{flex:1;max-width:34px;background:currentColor;opacity:.3;border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow 1.8s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.35)}}
+.rv>div>*,.rv .card{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rv.on>div>*,.rv.on .card{opacity:1;transform:none}
+</style><style>
+.win2{display:block;max-width:520px;margin-top:24px;border-radius:18px;overflow:hidden;background:#140d33;color:#f4f1ff;box-shadow:0 14px 30px #0005;transition:transform .25s}
+.win2:hover{transform:translateY(-5px)}
+.win2 .top{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#261c56}
+.win2 .top i{width:9px;height:9px;border-radius:50%;background:#ffb454;flex:none}
+.win2 .top span{margin-left:8px;font-size:12px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.win2 .scan{display:block;position:relative;padding:16px 18px 6px;overflow:hidden}
+.win2 .scan b{display:block;height:9px;margin-bottom:11px;border-radius:6px;background:#ffffff26}
+.win2 .scan em{position:absolute;left:0;right:0;top:0;height:3px;background:#ffb454;box-shadow:0 0 18px 6px #ffb45466;animation:sweep 2.4s ease-in-out infinite alternate}
+@keyframes sweep{to{top:calc(100% - 3px)}}
+.win2 .go2{display:flex;justify-content:space-between;margin:6px 14px 14px;padding:13px 18px;border-radius:12px;background:#ffb454;color:#140d33;font-weight:600}
+.win2:hover .go2 span{transform:translateX(6px)}.win2 .go2 span{transition:transform .25s}
 </style></head><body>
 <header><nav class="wrap"><b>Mohamed Shaheem KP</b><div id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div><button id="theme" aria-label="Switch light or dark theme"></button><button id="menu" aria-expanded="false">Menu</button></nav></header>
 <main class="wrap">
@@ -136,4 +159,12 @@ cv.onpointermove=cv.onpointerdown=e=>{const b=cv.getBoundingClientRect();mx=e.cl
 cv.onpointerleave=cv.onpointerup=()=>{mx=my=-999};
 let last=0;addEventListener('resize',()=>{if(cv.clientWidth!=last){last=cv.clientWidth;build()}});
 document.fonts.load('800 100px Syne').finally(()=>{last=cv.clientWidth;build()});
-</script><script>fetch('cv.pdf',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)document.querySelectorAll('.cv').forEach(a=>a.href='cv.pdf?v='+Date.now())}).catch(()=>{})</script></body></html>
+</script><script>fetch('cv.pdf',{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok)document.querySelectorAll('.cv').forEach(a=>a.href='cv.pdf?v='+Date.now())}).catch(()=>{})</script><script>
+(()=>{const demo=[...document.querySelectorAll('#pr article')].find(a=>a.querySelector('h3').textContent.includes('Data Detective'));
+if(demo){const box=demo.firstElementChild;box.insertAdjacentHTML('beforeend','<a class="win2" href="https://data-detective-analytics.streamlit.app" target="_blank" rel="noopener"><span class="top"><i></i><i></i><i></i><span>data-detective-analytics.streamlit.app</span></span><span class="scan" aria-hidden="true"><b style="width:82%"></b><b style="width:60%"></b><b style="width:92%"></b><b style="width:48%"></b><em></em></span><span class="go2">Try Data Detective live <span>→</span></span></a>')}
+const bar=document.body.appendChild(document.createElement('div'));bar.id='bar';
+const move=()=>bar.style.transform='scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';addEventListener('scroll',move,{passive:true});move();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('#pr article,#certificates .grid').forEach(el=>{el.classList.add('rv');[...el.querySelectorAll(':scope>div>*')].forEach((c,i)=>c.style.transitionDelay=i*.07+'s');io.observe(el)})})();
+</script></body></html>
